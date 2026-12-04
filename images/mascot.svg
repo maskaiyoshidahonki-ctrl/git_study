@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="ブランチのマスコット">
+  <circle cx="60" cy="60" r="56" fill="#ffffff"/>
+  <path d="M40 30 V90 M40 50 C40 70 80 60 80 80" fill="none" stroke="#24292f" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="40" cy="30" r="10" fill="#2da44e"/>
+  <circle cx="40" cy="90" r="10" fill="#2da44e"/>
+  <circle cx="80" cy="82" r="10" fill="#8250df"/>
+  <circle cx="76" cy="36" r="4" fill="#24292f"/>
+  <circle cx="92" cy="36" r="4" fill="#24292f"/>
+  <path d="M74 48 Q84 56 94 48" fill="none" stroke="#24292f" stroke-width="3" stroke-linecap="round"/>
+</svg>
