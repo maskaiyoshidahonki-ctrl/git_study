@@ -13,26 +13,52 @@
             color: #222;
             background: #f5f6f8;
         }
+
+        /* ===== ヘッダー：グラデーションがゆっくり流れる ===== */
         header {
-            background: #24292f;
+            background: linear-gradient(120deg, #24292f, #2da44e, #8250df, #24292f);
+            background-size: 300% 300%;
+            animation: gradient 12s ease infinite;
             color: #fff;
-            padding: 24px 16px;
+            padding: 32px 16px;
             text-align: center;
         }
-        header h1 { margin: 0; font-size: 1.8rem; }
-        header p { margin: 4px 0 0; opacity: 0.8; }
+        header .mascot {
+            width: 96px;
+            height: 96px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+        }
+        header h1 {
+            margin: 8px 0 0;
+            font-size: 1.9rem;
+            animation: slideDown 0.8s ease both;
+        }
+        header p {
+            margin: 4px 0 0;
+            opacity: 0.85;
+            animation: slideDown 0.8s ease 0.2s both;
+        }
+
         main {
             max-width: 760px;
             margin: 24px auto;
             padding: 0 16px;
         }
+
+        /* ===== セクション：スクロールでふわっと出る ===== */
         section {
             background: #fff;
             border-radius: 8px;
             padding: 16px 20px;
             margin-bottom: 16px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.2s;
         }
+        section.visible { opacity: 1; transform: none; }
+        section:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); }
         h2 {
             margin-top: 0;
             font-size: 1.2rem;
@@ -45,6 +71,13 @@
             border-radius: 4px;
             font-family: Consolas, monospace;
         }
+
+        /* ===== ブランチ図 ===== */
+        .figure { text-align: center; }
+        .figure img { width: 100%; max-width: 520px; }
+        .figure figcaption { color: #666; font-size: 0.9rem; }
+
+        /* ===== コマンド表 ===== */
         table { width: 100%; border-collapse: collapse; }
         th, td {
             text-align: left;
@@ -52,14 +85,29 @@
             border-bottom: 1px solid #e3e6ea;
         }
         th { background: #f0f2f4; }
-        ul.todo { list-style: none; padding: 0; }
-        ul.todo li { padding: 4px 0; }
-        .counter {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        tr { transition: background 0.2s; }
+        tbody tr:hover { background: #eaf7ee; }
+
+        /* ===== 練習課題 ===== */
+        ul.todo { list-style: none; padding: 0; margin: 0 0 12px; }
+        ul.todo li { padding: 4px 0; transition: color 0.3s; }
+        ul.todo li.done { color: #999; text-decoration: line-through; }
+        .progress {
+            height: 10px;
+            background: #e3e6ea;
+            border-radius: 5px;
+            overflow: hidden;
         }
-        .counter button {
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #2da44e, #8250df);
+            transition: width 0.5s ease;
+        }
+        .progress-text { font-size: 0.9rem; color: #666; margin-top: 4px; }
+
+        /* ===== ボタン・カウンター ===== */
+        button {
             font-size: 1rem;
             padding: 6px 14px;
             border: none;
@@ -67,19 +115,69 @@
             background: #2da44e;
             color: #fff;
             cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
         }
-        .counter button:hover { background: #2c974b; }
-        #count { font-size: 1.4rem; font-weight: bold; min-width: 2em; text-align: center; }
+        button:hover { background: #2c974b; }
+        button:active { transform: scale(0.92); }
+        button.sub { background: #6e7781; }
+        button.sub:hover { background: #57606a; }
+        .counter { display: flex; align-items: center; gap: 12px; }
+        #count {
+            font-size: 1.4rem;
+            font-weight: bold;
+            min-width: 2em;
+            text-align: center;
+            display: inline-block;
+        }
+        #count.pop { animation: pop 0.3s ease; }
+
+        /* ===== 紙吹雪 ===== */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 8px;
+            height: 14px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 10;
+        }
+
         footer {
             text-align: center;
             color: #888;
             font-size: 0.85rem;
             padding: 16px;
         }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-10px) rotate(4deg); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: none; }
+        }
+        @keyframes pop {
+            50% { transform: scale(1.5); color: #2da44e; }
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+
+        /* 動きを減らす設定の人にはアニメーションを止める */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            section { opacity: 1; transform: none; }
+        }
     </style>
 </head>
 <body>
     <header>
+        <img class="mascot" src="images/mascot.svg" alt="ブランチのマスコット">
         <h1>Git 練習ページ</h1>
         <p>ブランチ・コミット・マージを試すためのページです</p>
     </header>
@@ -94,15 +192,28 @@
         </section>
 
         <section>
+            <h2>ブランチのイメージ</h2>
+            <figure class="figure">
+                <img id="branch-img" src="images/branch.svg" alt="main ブランチから feature ブランチが分かれて、再びマージされる図">
+                <figcaption>main から feature を切って作業し、終わったら main にマージする</figcaption>
+            </figure>
+            <button class="sub" id="replay">もう一度再生</button>
+        </section>
+
+        <section>
             <h2>よく使うコマンド</h2>
             <table>
-                <tr><th>コマンド</th><th>説明</th></tr>
-                <tr><td><code>git status</code></td><td>作業ツリーの状態を確認する</td></tr>
-                <tr><td><code>git add .</code></td><td>変更をステージに追加する</td></tr>
-                <tr><td><code>git commit -m "メッセージ"</code></td><td>ステージした変更を記録する</td></tr>
-                <tr><td><code>git switch -c ブランチ名</code></td><td>新しいブランチを作って移動する</td></tr>
-                <tr><td><code>git merge ブランチ名</code></td><td>指定したブランチを取り込む</td></tr>
-                <tr><td><code>git log --oneline</code></td><td>コミット履歴を一行ずつ表示する</td></tr>
+                <thead>
+                    <tr><th>コマンド</th><th>説明</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>git status</code></td><td>作業ツリーの状態を確認する</td></tr>
+                    <tr><td><code>git add .</code></td><td>変更をステージに追加する</td></tr>
+                    <tr><td><code>git commit -m "メッセージ"</code></td><td>ステージした変更を記録する</td></tr>
+                    <tr><td><code>git switch -c ブランチ名</code></td><td>新しいブランチを作って移動する</td></tr>
+                    <tr><td><code>git merge ブランチ名</code></td><td>指定したブランチを取り込む</td></tr>
+                    <tr><td><code>git log --oneline</code></td><td>コミット履歴を一行ずつ表示する</td></tr>
+                </tbody>
             </table>
         </section>
 
@@ -114,6 +225,8 @@
                 <li><label><input type="checkbox"> プルリクエストを作って main にマージする</label></li>
                 <li><label><input type="checkbox"> 2つのブランチで同じ行を変更し、コンフリクトを解消する</label></li>
             </ul>
+            <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="progress-text" id="progress-text">0 / 4 完了</div>
         </section>
 
         <section>
@@ -122,7 +235,7 @@
                 <button id="minus">−</button>
                 <span id="count">0</span>
                 <button id="plus">＋</button>
-                <button id="reset">リセット</button>
+                <button class="sub" id="reset">リセット</button>
             </div>
         </section>
     </main>
@@ -132,9 +245,62 @@
     </footer>
 
     <script>
+        // スクロールで表示されたセクションをふわっと出す
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll("section").forEach((s) => observer.observe(s));
+
+        // ブランチ図のアニメーションを再生し直す
+        const branchImg = document.getElementById("branch-img");
+        document.getElementById("replay").addEventListener("click", () => {
+            branchImg.src = "images/branch.svg?t=" + Date.now();
+        });
+
+        // 練習課題の進み具合
+        const checks = document.querySelectorAll(".todo input");
+        const bar = document.getElementById("progress-bar");
+        const barText = document.getElementById("progress-text");
+        checks.forEach((c) => c.addEventListener("change", () => {
+            c.closest("li").classList.toggle("done", c.checked);
+            const done = [...checks].filter((x) => x.checked).length;
+            bar.style.width = (done / checks.length) * 100 + "%";
+            barText.textContent = done === checks.length
+                ? "全部できました！🎉"
+                : `${done} / ${checks.length} 完了`;
+            if (done === checks.length) confetti();
+        }));
+
+        // 全部チェックしたときの紙吹雪
+        function confetti() {
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const colors = ["#2da44e", "#8250df", "#bf8700", "#cf222e", "#0969da"];
+            for (let i = 0; i < 80; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.background = colors[i % colors.length];
+                piece.style.animationDuration = 2 + Math.random() * 2 + "s";
+                piece.style.animationDelay = Math.random() * 0.5 + "s";
+                document.body.appendChild(piece);
+                piece.addEventListener("animationend", () => piece.remove());
+            }
+        }
+
+        // カウンター（数字が変わるとポンと跳ねる）
         let count = 0;
         const countEl = document.getElementById("count");
-        const render = () => { countEl.textContent = count; };
+        const render = () => {
+            countEl.textContent = count;
+            countEl.classList.remove("pop");
+            void countEl.offsetWidth; // アニメーションを毎回やり直すため
+            countEl.classList.add("pop");
+        };
         document.getElementById("plus").addEventListener("click", () => { count++; render(); });
         document.getElementById("minus").addEventListener("click", () => { count--; render(); });
         document.getElementById("reset").addEventListener("click", () => { count = 0; render(); });
