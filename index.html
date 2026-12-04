@@ -1,11 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Git 練習ページ</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+            line-height: 1.7;
+            color: #222;
+            background: #f5f6f8;
+        }
+        header {
+            background: #24292f;
+            color: #fff;
+            padding: 24px 16px;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 1.8rem; }
+        header p { margin: 4px 0 0; opacity: 0.8; }
+        main {
+            max-width: 760px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            border-left: 4px solid #2da44e;
+            padding-left: 8px;
+        }
+        code {
+            background: #eef1f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            text-align: left;
+            padding: 6px 8px;
+            border-bottom: 1px solid #e3e6ea;
+        }
+        th { background: #f0f2f4; }
+        ul.todo { list-style: none; padding: 0; }
+        ul.todo li { padding: 4px 0; }
+        .counter {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .counter button {
+            font-size: 1rem;
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #2da44e;
+            color: #fff;
+            cursor: pointer;
+        }
+        .counter button:hover { background: #2c974b; }
+        #count { font-size: 1.4rem; font-weight: bold; min-width: 2em; text-align: center; }
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+            padding: 16px;
+        }
+    </style>
 </head>
 <body>
-    test1
+    <header>
+        <h1>Git 練習ページ</h1>
+        <p>ブランチ・コミット・マージを試すためのページです</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>このページについて</h2>
+            <p>
+                このファイルを好きなように書き換えて、コミットやブランチ操作の練習に使ってください。
+                変更 → <code>git add</code> → <code>git commit</code> → <code>git push</code> の流れを体験できます。
+            </p>
+        </section>
+
+        <section>
+            <h2>よく使うコマンド</h2>
+            <table>
+                <tr><th>コマンド</th><th>説明</th></tr>
+                <tr><td><code>git status</code></td><td>作業ツリーの状態を確認する</td></tr>
+                <tr><td><code>git add .</code></td><td>変更をステージに追加する</td></tr>
+                <tr><td><code>git commit -m "メッセージ"</code></td><td>ステージした変更を記録する</td></tr>
+                <tr><td><code>git switch -c ブランチ名</code></td><td>新しいブランチを作って移動する</td></tr>
+                <tr><td><code>git merge ブランチ名</code></td><td>指定したブランチを取り込む</td></tr>
+                <tr><td><code>git log --oneline</code></td><td>コミット履歴を一行ずつ表示する</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>練習課題</h2>
+            <ul class="todo">
+                <li><label><input type="checkbox"> この見出しの文言を変えてコミットする</label></li>
+                <li><label><input type="checkbox"> 新しいブランチを作り、課題を1つ追加する</label></li>
+                <li><label><input type="checkbox"> プルリクエストを作って main にマージする</label></li>
+                <li><label><input type="checkbox"> 2つのブランチで同じ行を変更し、コンフリクトを解消する</label></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>動作確認用カウンター</h2>
+            <div class="counter">
+                <button id="minus">−</button>
+                <span id="count">0</span>
+                <button id="plus">＋</button>
+                <button id="reset">リセット</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        git_study 練習用
+    </footer>
+
+    <script>
+        let count = 0;
+        const countEl = document.getElementById("count");
+        const render = () => { countEl.textContent = count; };
+        document.getElementById("plus").addEventListener("click", () => { count++; render(); });
+        document.getElementById("minus").addEventListener("click", () => { count--; render(); });
+        document.getElementById("reset").addEventListener("click", () => { count = 0; render(); });
+    </script>
 </body>
 </html>
