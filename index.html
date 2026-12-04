@@ -14,15 +14,16 @@
             background: #f5f6f8;
         }
 
-        /* ===== ヘッダー：グラデーションがゆっくり流れる ===== */
+        /* ===== #1 ヘッダー：グラデーションが流れる／文字が滑り込む ===== */
         header {
             background: linear-gradient(120deg, #24292f, #2da44e, #8250df, #24292f);
             background-size: 300% 300%;
             animation: gradient 12s ease infinite;
             color: #fff;
-            padding: 34px 16px;
+            padding: 32px 16px;
             text-align: center;
         }
+        /* ===== #8 マスコットがふわふわ浮く ===== */
         header .mascot {
             width: 96px;
             height: 96px;
@@ -46,7 +47,7 @@
             padding: 0 16px;
         }
 
-        /* ===== セクション：スクロールでふわっと出る ===== */
+        /* ===== #2 セクション：スクロールでふわっと出る ===== */
         section {
             background: #fff;
             border-radius: 8px;
@@ -55,10 +56,15 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
             opacity: 0;
             transform: translateY(24px);
-            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.2s;
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease;
         }
         section.visible { opacity: 1; transform: none; }
-        section:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); }
+        /* ===== #7 カーソルを乗せると影が濃くなり少し浮く ===== */
+        section.visible:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
         h2 {
             margin-top: 0;
             font-size: 1.2rem;
@@ -72,12 +78,12 @@
             font-family: Consolas, monospace;
         }
 
-        /* ===== ブランチ図 ===== */
-        .figure { text-align: center; }
+        /* ===== #9 ブランチ図 ===== */
+        .figure { text-align: center; margin: 0 0 12px; }
         .figure img { width: 100%; max-width: 520px; }
         .figure figcaption { color: #666; font-size: 0.9rem; }
 
-        /* ===== コマンド表 ===== */
+        /* ===== #6 コマンド表：行の色が変わる ===== */
         table { width: 100%; border-collapse: collapse; }
         th, td {
             text-align: left;
@@ -85,10 +91,29 @@
             border-bottom: 1px solid #e3e6ea;
         }
         th { background: #f0f2f4; }
-        tr { transition: background 0.2s; }
+        tbody tr { transition: background 0.2s; }
         tbody tr:hover { background: #eaf7ee; }
+        /* ===== #10 コマンドをクリックでコピー ===== */
+        td code.copy { cursor: pointer; transition: background 0.2s, color 0.2s; }
+        td code.copy:hover { background: #2da44e; color: #fff; }
+        .hint { font-size: 0.85rem; color: #666; margin: 8px 0 0; }
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 80px);
+            opacity: 0;
+            background: #24292f;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-        /* ===== 練習課題 ===== */
+        /* ===== #4 練習課題：取り消し線と進み具合バー ===== */
         ul.todo { list-style: none; padding: 0; margin: 0 0 12px; }
         ul.todo li { padding: 4px 0; transition: color 0.3s; }
         ul.todo li.done { color: #999; text-decoration: line-through; }
@@ -106,7 +131,7 @@
         }
         .progress-text { font-size: 0.9rem; color: #666; margin-top: 4px; }
 
-        /* ===== ボタン・カウンター ===== */
+        /* ===== #3 ボタンとカウンター ===== */
         button {
             font-size: 1rem;
             padding: 6px 14px;
@@ -123,18 +148,18 @@
         button.sub:hover { background: #57606a; }
         .counter { display: flex; align-items: center; gap: 12px; }
         #count {
+            display: inline-block;
             font-size: 1.4rem;
             font-weight: bold;
             min-width: 2em;
             text-align: center;
-            display: inline-block;
         }
         #count.pop { animation: pop 0.3s ease; }
 
-        /* ===== 紙吹雪 ===== */
+        /* ===== #5 紙吹雪 ===== */
         .confetti {
             position: fixed;
-            top: -10px;
+            top: -16px;
             width: 8px;
             height: 14px;
             pointer-events: none;
@@ -168,10 +193,10 @@
             to { transform: translateY(110vh) rotate(720deg); }
         }
 
-        /* 動きを減らす設定の人にはアニメーションを止める */
+        /* 「アニメーションを減らす」設定のときは動きを止める（内容はすべて表示） */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
-            section { opacity: 1; transform: none; }
+            section, section.visible:hover { opacity: 1; transform: none; }
         }
     </style>
 </head>
@@ -207,14 +232,15 @@
                     <tr><th>コマンド</th><th>説明</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td><code>git status</code></td><td>作業ツリーの状態を確認する</td></tr>
-                    <tr><td><code>git add .</code></td><td>変更をステージに追加する</td></tr>
-                    <tr><td><code>git commit -m "メッセージ"</code></td><td>ステージした変更を記録する</td></tr>
-                    <tr><td><code>git switch -c ブランチ名</code></td><td>新しいブランチを作って移動する</td></tr>
-                    <tr><td><code>git merge ブランチ名</code></td><td>指定したブランチを取り込む</td></tr>
-                    <tr><td><code>git log --oneline</code></td><td>コミット履歴を一行ずつ表示する</td></tr>
+                    <tr><td><code class="copy">git status</code></td><td>作業ツリーの状態を確認する</td></tr>
+                    <tr><td><code class="copy">git add .</code></td><td>変更をステージに追加する</td></tr>
+                    <tr><td><code class="copy">git commit -m "メッセージ"</code></td><td>ステージした変更を記録する</td></tr>
+                    <tr><td><code class="copy">git switch -c ブランチ名</code></td><td>新しいブランチを作って移動する</td></tr>
+                    <tr><td><code class="copy">git merge ブランチ名</code></td><td>指定したブランチを取り込む</td></tr>
+                    <tr><td><code class="copy">git log --oneline</code></td><td>コミット履歴を一行ずつ表示する</td></tr>
                 </tbody>
             </table>
+            <p class="hint">コマンドをクリックするとコピーできます</p>
         </section>
 
         <section>
@@ -244,8 +270,12 @@
         git_study 練習用
     </footer>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
-        // スクロールで表示されたセクションをふわっと出す
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // #2 スクロールで画面に入ったセクションをふわっと出す
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -256,13 +286,44 @@
         }, { threshold: 0.15 });
         document.querySelectorAll("section").forEach((s) => observer.observe(s));
 
-        // ブランチ図のアニメーションを再生し直す
+        // #9 ブランチ図のアニメーションを最初から再生し直す
         const branchImg = document.getElementById("branch-img");
         document.getElementById("replay").addEventListener("click", () => {
             branchImg.src = "images/branch.svg?t=" + Date.now();
         });
 
-        // 練習課題の進み具合
+        // #10 コマンドをクリックしてコピー
+        const toast = document.getElementById("toast");
+        let toastTimer;
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 1500);
+        }
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            // クリップボード API が使えない環境向けの予備
+            const area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            const ok = document.execCommand("copy");
+            area.remove();
+            return ok ? Promise.resolve() : Promise.reject();
+        }
+        document.querySelectorAll("code.copy").forEach((el) => {
+            el.title = "クリックでコピー";
+            el.addEventListener("click", () => {
+                copyText(el.textContent)
+                    .then(() => showToast(`「${el.textContent}」をコピーしました`))
+                    .catch(() => showToast("コピーできませんでした"));
+            });
+        });
+
+        // #4 練習課題の進み具合 ／ #5 全部できたら紙吹雪
         const checks = document.querySelectorAll(".todo input");
         const bar = document.getElementById("progress-bar");
         const barText = document.getElementById("progress-text");
@@ -276,8 +337,8 @@
             if (done === checks.length) confetti();
         }));
 
-        // 全部チェックしたときの紙吹雪
         function confetti() {
+            if (reduceMotion) return;
             const colors = ["#2da44e", "#8250df", "#bf8700", "#cf222e", "#0969da"];
             for (let i = 0; i < 80; i++) {
                 const piece = document.createElement("div");
@@ -291,7 +352,7 @@
             }
         }
 
-        // カウンター（数字が変わるとポンと跳ねる）
+        // #3 カウンター（数字が変わるとポンと跳ねる）
         let count = 0;
         const countEl = document.getElementById("count");
         const render = () => {
