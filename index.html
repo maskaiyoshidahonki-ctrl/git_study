@@ -20,7 +20,7 @@
             background-size: 300% 300%;
             animation: gradient 12s ease infinite;
             color: #fff;
-            padding: 32px 16px;
+            padding: 34px 16px;
             text-align: center;
         }
         header .mascot {
@@ -278,7 +278,6 @@
 
         // 全部チェックしたときの紙吹雪
         function confetti() {
-            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
             const colors = ["#2da44e", "#8250df", "#bf8700", "#cf222e", "#0969da"];
             for (let i = 0; i < 80; i++) {
                 const piece = document.createElement("div");
